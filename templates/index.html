@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>KAIROS Edu — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>KAIROS Edu (MVP)</h1>
+    <nav>
+      <a href="/api/chat-doc">Mediador</a> |
+      <a href="/api/translate-doc">Traducción</a> |
+      <a href="/api/ethics-doc">Ética</a>
+    </nav>
+  </header>
+  <main>
+    <p>API endpoints disponibles bajo <code>/api/</code>. Usar Postman o fetch para probar.</p>
+    <ul>
+      <li>POST /api/chat/analyze { text }</li>
+      <li>POST /api/translate/translate { text, source, target }</li>
+      <li>POST /api/neuro/analyze_frame { image_b64 }</li>
+      <li>POST /api/learning/build_path { profile }</li>
+      <li>GET  /api/ethics/quiz</li>
+    </ul>
+  </main>
+</body>
+</html>
