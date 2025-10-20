@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIROS Edu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Kairos Edu Logo">
+            <h1>KAIROS Edu</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#chat">Mediador</a>
+            <a href="#translate">Traducción</a>
+            <a href="#neuro">Atención</a>
+            <a href="#learning">Reaprendizaje</a>
+            <a href="#ethics">Ética</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- CHAT MEDIADOR -->
+        <section id="chat" class="module-card">
+            <h2>🧠 Mediador Escolar</h2>
+            <textarea id="chat-input" placeholder="Escribe una situación o mensaje..."></textarea>
+            <button onclick="analyzeChat()">Analizar</button>
+            <div id="chat-result" class="result"></div>
+        </section>
+
+        <!-- TRADUCTOR -->
+        <section id="translate" class="module-card">
+            <h2>🌎 Traductor Intercultural</h2>
+            <input type="text" id="translate-text" placeholder="Texto a traducir">
+            <select id="translate-source">
+                <option value="es">Español</option>
+                <option value="qu">Quechua</option>
+            </select>
+            <select id="translate-target">
+                <option value="qu">Quechua</option>
+                <option value="es">Español</option>
+            </select>
+            <button onclick="translateText()">Traducir</button>
+            <div id="translate-result" class="result"></div>
+        </section>
+
+        <!-- NEUROFEEDBACK -->
+        <section id="neuro" class="module-card">
+            <h2>👁️ Detección de Fatiga y Atención</h2>
+            <p>Sube una imagen para analizar tu nivel de atención.</p>
+            <input type="file" id="neuro-image">
+            <button onclick="analyzeNeuro()">Analizar Imagen</button>
+            <div id="neuro-result" class="result"></div>
+        </section>
+
+        <!-- REAPRENDIZAJE -->
+        <section id="learning" class="module-card">
+            <h2>📚 Ruta de Reaprendizaje</h2>
+            <textarea id="learning-profile" placeholder='{"age":14,"missed_months":3,"subjects":["matemáticas","lenguaje"]}'></textarea>
+            <button onclick="buildPath()">Generar Ruta</button>
+            <div id="learning-result" class="result"></div>
+        </section>
+
+        <!-- ÉTICA DIGITAL -->
+        <section id="ethics" class="module-card">
+            <h2>🔐 Ética y Privacidad Digital</h2>
+            <button onclick="getEthicsQuiz()">Iniciar Juego Ético</button>
+            <div id="ethics-result" class="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 KAIROS Edu — Innovación educativa con valores humanos 💙</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -5,5 +5,5 @@ db = SQLAlchemy()
 def db_init(app):
     db.init_app(app)
     with app.app_context():
-        # Crear tablas
         db.create_all()
+        print("✅ Base de datos inicializada correctamente")

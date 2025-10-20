@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ética Digital | Kairos Edu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/">← Volver</a>
+    <h2>Ética Digital</h2>
+  </nav>
+
+  <section class="ethics-dashboard">
+    <h3>Explora decisiones éticas</h3>
+    <button id="load-quiz">Iniciar Simulación</button>
+    <div id="quiz-container"></div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/ethics.js') }}"></script>
+</body>
+</html>

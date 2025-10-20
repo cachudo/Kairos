@@ -1,28 +1,211 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <title>KAIROS Edu — Dashboard</title>
-  <link rel="stylesheet" href="/static/css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kairos Edu | Inicio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
+
 <body>
-  <header>
-    <h1>KAIROS Edu (MVP)</h1>
-    <nav>
-      <a href="/api/chat-doc">Mediador</a> |
-      <a href="/api/translate-doc">Traducción</a> |
-      <a href="/api/ethics-doc">Ética</a>
-    </nav>
+  <!-- ============================= -->
+  <!-- 🌍 CABECERA -->
+  <!-- ============================= -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-actions left">
+        <select id="languageSelect">
+          <option value="es">🇪🇸 Español</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="pt">🇧🇷 Português</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="ar">🇸🇦 العربية</option>
+          <option value="hi">🇮🇳 हिन्दी</option>
+        </select>
+      </div>
+
+      <div class="header-center">
+        <img src="{{ url_for('static', filename='img/Logo.jpg') }}" class="logo" alt="Kairos Logo">
+        <h1 id="mainTitle">KAIROS <span>Edu</span></h1>
+        <p id="subtitle">Mediador | Traducción | Ética | Neuroeducación | Aprendizaje</p>
+      </div>
+
+      <div class="header-actions right">
+        <button id="chatBtn" class="chat-btn">💬 Asistente</button>
+      </div>
+    </div>
   </header>
-  <main>
-    <p>API endpoints disponibles bajo <code>/api/</code>. Usar Postman o fetch para probar.</p>
-    <ul>
-      <li>POST /api/chat/analyze { text }</li>
-      <li>POST /api/translate/translate { text, source, target }</li>
-      <li>POST /api/neuro/analyze_frame { image_b64 }</li>
-      <li>POST /api/learning/build_path { profile }</li>
-      <li>GET  /api/ethics/quiz</li>
-    </ul>
+
+  <!-- ============================= -->
+  <!-- 🏠 CUERPO PRINCIPAL -->
+  <!-- ============================= -->
+  <main class="home-container">
+    <h2 id="sectionTitle">Bienvenido a Kairos IA</h2>
+    <div class="card-grid">
+      <a href="/chat" class="card">
+        <h3>💬 Mediador IA</h3>
+        <p>Analiza mensajes y promueve la empatía en el aula.</p>
+      </a>
+      <a href="/translate" class="card">
+        <h3>🌐 Traducción Intercultural</h3>
+        <p>Traduce entre los principales idiomas del mundo fácilmente.</p>
+      </a>
+      <a href="/ethics" class="card">
+        <h3>🧭 Ética Digital</h3>
+        <p>Explora decisiones éticas y privacidad educativa.</p>
+      </a>
+      <a href="/neuro" class="card">
+        <h3>🧠 Neuroeducación</h3>
+        <p>Analiza emociones y atención en entornos educativos.</p>
+      </a>
+      <a href="/learning" class="card">
+        <h3>📘 Ruta de Aprendizaje</h3>
+        <p>Construye un camino personalizado según tu perfil.</p>
+      </a>
+    </div>
   </main>
+
+  <footer>
+    <p>© 2025 Kairos Edu — Creado por <strong>Alex Santillán</strong></p>
+  </footer>
+
+  <!-- ============================= -->
+  <!-- 💬 CHAT MODAL KAIROS -->
+  <!-- ============================= -->
+  <div id="chatModal" class="chat-modal" style="display:none;">
+    <div class="chat-header">
+      🤖 Kairos IA
+      <span id="closeChat" style="float:right;cursor:pointer;font-weight:bold;">✖</span>
+    </div>
+
+    <div id="chatMessages" class="chat-body">
+      <div class="bot-msg" id="greetingMessage">👋 ¡Hola! Soy Kairos IA. ¿En qué puedo ayudarte hoy?</div>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Escribe un mensaje...">
+      <button id="sendBtn">📨</button>
+    </div>
+  </div>
+
+  <!-- Botón flotante del chat -->
+  <button id="chatBtnFloat" style="
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  ">💬</button>
+
+  <!-- ============================= -->
+  <!-- 🔗 SCRIPTS -->
+  <!-- ============================= -->
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+  <!-- === 🌐 Traducción de la interfaz y saludo === -->
+  {% raw %}
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const langSelect = document.getElementById("languageSelect");
+    const chatModal = document.getElementById("chatModal");
+    const chatBtnFloat = document.getElementById("chatBtnFloat");
+    const closeChat = document.getElementById("closeChat");
+    const greeting = document.getElementById("greetingMessage");
+
+    // Mostrar/ocultar chat
+    chatBtnFloat.addEventListener("click", () => {
+      chatModal.style.display = "block";
+      chatBtnFloat.style.display = "none";
+    });
+
+    closeChat.addEventListener("click", () => {
+      chatModal.style.display = "none";
+      chatBtnFloat.style.display = "block";
+    });
+
+    // Guardar idioma seleccionado
+    langSelect.addEventListener("change", async (e) => {
+      const lang = e.target.value;
+      localStorage.setItem("selectedLang", lang);
+      await translateInterface(lang);
+      await translateGreeting(lang);
+    });
+
+    // Traducir la interfaz completa
+    async function translateInterface(lang) {
+      const elements = document.querySelectorAll(
+        "h1,h2,h3,h4,h5,h6,p,a,li,button,label,span,strong,small,input[placeholder]"
+      );
+
+      const texts = [];
+      const map = [];
+
+      elements.forEach((el) => {
+        const txt = el.placeholder || el.textContent;
+        if (txt && txt.trim().length > 0 && !txt.startsWith("http")) {
+          texts.push(txt.trim());
+          map.push(el);
+        }
+      });
+
+      if (texts.length === 0) return;
+
+      try {
+        const res = await fetch("/api/translate/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ texts, lang })
+        });
+
+        const data = await res.json();
+
+        if (data.translations?.length === texts.length) {
+          data.translations.forEach((t, i) => {
+            const el = map[i];
+            if (el.placeholder) el.placeholder = t;
+            else el.textContent = t;
+          });
+        }
+      } catch (err) {
+        console.error("❌ Error de traducción:", err);
+      }
+    }
+
+    // Traducir el mensaje inicial del chatbot
+    async function translateGreeting(lang) {
+      const baseGreeting = "👋 ¡Hola! Soy Kairos IA. ¿En qué puedo ayudarte hoy?";
+      try {
+        const res = await fetch("/api/translate/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ texts: [baseGreeting], lang })
+        });
+        const data = await res.json();
+        if (data.translations?.[0]) {
+          greeting.textContent = data.translations[0];
+        }
+      } catch (err) {
+        console.error("❌ Error traduciendo el saludo:", err);
+      }
+    }
+
+    // Aplicar idioma guardado al cargar
+    const savedLang = localStorage.getItem("selectedLang") || "es";
+    langSelect.value = savedLang;
+    translateGreeting(savedLang);
+  });
+  </script>
+  {% endraw %}
 </body>
 </html>

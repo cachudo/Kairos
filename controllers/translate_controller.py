@@ -1,25 +1,33 @@
+# ==========================================
+# 🌍 Controlador de Traducción — Kairos IA
+# ==========================================
 from flask import Blueprint, request, jsonify
-from services.translation_service import translate
-from models.language_model import TranslationRecord
-from database.db_connection import db
+from deep_translator import GoogleTranslator
 
-translate_bp = Blueprint('translate_bp', __name__)
+# Blueprint SIN prefijo (el prefijo lo pone app.py)
+translate_bp = Blueprint("translate_bp", __name__)
 
-@translate_bp.route('/translate', methods=['POST'])
-def do_translate():
-    payload = request.json or {}
-    text = payload.get('text')
-    src = payload.get('source', 'es')
-    tgt = payload.get('target', 'qu')
-    user_id = payload.get('user_id')
+@translate_bp.route("/", methods=["POST"])
+def translate_texts():
+    """
+    Traduce una lista de textos al idioma destino especificado.
+    Espera un JSON: { "texts": ["Hola", "Mundo"], "lang": "en" }
+    Devuelve: { "translations": ["Hello", "World"] }
+    """
+    data = request.get_json(force=True)
+    texts = data.get("texts", [])
+    target_lang = data.get("lang", "es")
 
-    if not text:
-        return jsonify({"error":"text required"}), 400
+    if not texts or not isinstance(texts, list):
+        return jsonify({"translations": []}), 200
 
-    out = translate(text, source=src, target=tgt)
+    translations = []
+    for text in texts:
+        try:
+            translated = GoogleTranslator(source="auto", target=target_lang).translate(text)
+            translations.append(translated)
+        except Exception as e:
+            print(f"⚠️ Error traduciendo '{text}': {e}")
+            translations.append(text)
 
-    rec = TranslationRecord(user_id=user_id, source_text=text, source_lang=src, target_lang=tgt, translated_text=out['translated'])
-    db.session.add(rec)
-    db.session.commit()
-
-    return jsonify({"translated": out['translated'], "engine": out.get('engine')})
+    return jsonify({"translations": translations}), 200
